@@ -1,6 +1,14 @@
 <!-- Keep a Changelog guide -> https://keepachangelog.com -->
 
 # Deepseek-sync Changelog
+## [0.3.2]
+
+### Fixed
+- 🖥️ Tool window position reset to "Right" after IDE restart — removed the forced `setAnchor(RIGHT)` call; the user's saved layout is respected
+
+### 修复
+- 🖥️ 重启 IDE 后工具窗口位置被强制重置回右侧 — 移除强制 `setAnchor(RIGHT)`，尊重用户保存的布局
+
 ## [0.3.1]
 
 ### v0.3.1 FIXED

@@ -1,6 +1,6 @@
 # DeepSeek-Sync
 
-**Version**: 0.3.0
+**Version**: 0.3.2
 **License**: Apache 2.0
 
 Bring DeepSeek into your IDE — seamless side panel integration with AI code actions and customizable prompts.
