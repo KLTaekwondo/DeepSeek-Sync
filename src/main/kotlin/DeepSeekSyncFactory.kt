@@ -10,7 +10,6 @@ import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.IconLoader
 import com.intellij.openapi.wm.ToolWindow
-import com.intellij.openapi.wm.ToolWindowAnchor
 import com.intellij.openapi.wm.ToolWindowFactory
 import org.jetbrains.jewel.bridge.addComposeTab
 import javax.swing.SwingUtilities
@@ -24,7 +23,9 @@ class DeepSeekSyncFactory : ToolWindowFactory {
     override fun shouldBeAvailable(project: Project) = true
 
     override fun createToolWindowContent(project: Project, toolWindow: ToolWindow) {
-        toolWindow.setAnchor(ToolWindowAnchor.RIGHT, null)
+        // 注意：不要在这里调用 toolWindow.setAnchor()。
+        // 工具窗口位置由用户拖拽决定并保存在项目布局状态里，这里强制设置会覆盖用户选择
+        // （每次重启都弹回右侧）。首次安装的默认位置由 plugin.xml 的 anchor="right" 提供。
 
         // 共享状态：当前选中页
         var selectedTab by mutableStateOf(0)
